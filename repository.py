@@ -41,7 +41,7 @@ class Repository:
                 changed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
             db.execute("CREATE INDEX IF NOT EXISTS timeline ON events(task,id)")
             db.executemany("INSERT OR IGNORE INTO members VALUES(?,?)",
-                           [(1, "Антон"), (2, "Антиса"), (3, "Даниил")])
+                           [(1, "Антон"), (2, "Анфиса"), (3, "Даниил")])
         await self._run(prepare, True)
 
     async def snapshot(self):
