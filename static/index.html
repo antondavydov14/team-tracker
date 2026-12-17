@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вектор | Командная доска</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><nav><strong>Вектор</strong><span>Командный трекер</span>
+  <button id="refresh">Обновить</button></nav></header>
+<main>
+  <div class="row"><h1>Доска задач</h1>
+    <button class="primary" id="add" disabled>+ Новая задача</button></div>
+  <p id="summary" aria-live="polite">Загрузка…</p>
+  <section id="filters" aria-label="Фильтры">
+    <input id="query" type="search" placeholder="Поиск по названию" aria-label="Поиск">
+    <select id="person" aria-label="Исполнитель"><option value="">Все исполнители</option></select>
+    <label><input id="late" type="checkbox"> Только просроченные</label>
+    <button id="reset">Сбросить</button>
+  </section>
+  <p role="status" id="notice"></p>
+  <div id="board"></div>
+  <footer>Выберите карточку, чтобы изменить задачу или посмотреть историю статусов.</footer>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form id="form">
+    <div class="row"><h2 id="heading"></h2>
+      <button type="button" aria-label="Закрыть" id="close">×</button></div>
+    <label>Название<input required minlength="3" maxlength="80" id="title" autofocus></label>
+    <div class="pair">
+      <label>Исполнитель<select id="member"></select></label>
+      <label>Срок<input type="date" id="due" required></label>
+    </div>
+    <label id="stateLabel">Статус<select id="state">
+      <option value="todo">К выполнению</option><option value="doing">В работе</option>
+      <option value="done">Готово</option></select></label>
+    <section id="log"><h3>История статусов</h3><div id="events"></div></section>
+    <p id="warning" role="alert"></p>
+    <div class="actions"><button id="cancel" type="button">Отмена</button>
+      <button class="primary" id="save">Сохранить</button></div>
+  </form>
+</dialog>
+</body></html>

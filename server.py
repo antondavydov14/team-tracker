@@ -68,7 +68,7 @@ async def start(database, port=8765):
                     code, msg = 400, "Не удалось прочитать запрос."
                 else:
                     print("Ошибка обработки:", type(exc).__name__)
-                    code, msg = 500, "Ошибка сервера. Обновите расписание."
+                    code, msg = 500, "Ошибка сервера. Обновите доску."
                 payload = json.dumps({"error": msg}, ensure_ascii=False).encode()
                 kind = "application/json"
             head = (f"HTTP/1.1 {code} {HTTPStatus(code).phrase}\r\n"
@@ -105,5 +105,3 @@ if __name__ == "__main__":
         asyncio.run(main())
     except KeyboardInterrupt:
         pass
-
-
